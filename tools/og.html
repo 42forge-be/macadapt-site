@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link preview image</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* The 1200 x 630 picture that chat apps show when the link is pasted.
+     Rendered to og.png by tools/make-images.sh. */
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  .og-head { position: absolute; left: 50px; top: 40px; right: 50px; }
+  .og-head .mark { font-size: 30px; gap: 14px; }
+  .og-head .mark-glyph { transform: scale(1.5); transform-origin: left center; margin-right: 12px; }
+  .og-head h1 { margin-top: 20px; max-width: none; font-size: 62px; line-height: 1.05; }
+  .stage { position: absolute; left: 50px; top: 262px; width: 1100px; border-radius: 16px 16px 0 0; }
+  .hud { top: 156px; }
+</style>
+</head>
+<body>
+<div class="og-head">
+  <span class="mark"><span class="mark-glyph"><i></i><i></i></span>MacAdapt</span>
+  <h1>Alt+Tab for every window on your Mac.</h1>
+</div>
+<div class="stage" data-stage>
+  <div class="desk"></div>
+  <div class="hud" hidden>
+    <div class="hud-grid"><div class="hud-sel"></div></div>
+    <div class="hud-foot">
+      <span class="hud-app"></span><span class="hud-title"></span>
+      <span class="hud-hints"><b>⇧</b> back <b>esc</b> cancel</span>
+    </div>
+  </div>
+</div>
+<script src="../demo.js"></script>
+<script>
+  // The demo scrolls itself into view when used; this picture must stay put.
+  Element.prototype.scrollIntoView = function () {};
+  // Open the switcher two windows along, as if ⌥ were held.
+  for (var i = 0; i < 2; i++) {
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', altKey: true, bubbles: true, cancelable: true }));
+  }
+</script>
+</body>
+</html>
