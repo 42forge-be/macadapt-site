@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacAdapt: Alt+Tab for every window on your Mac</title>
+<meta name="description" content="A menu bar app for macOS. Option+Tab switches between every open window, and Command plus the key above Tab switches within an app, on any keyboard layout.">
+<meta property="og:title" content="MacAdapt: Alt+Tab for every window on your Mac">
+<meta property="og:description" content="Option+Tab switches between every open window. Command plus the key above Tab switches within an app, on any keyboard layout.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='9' width='19' height='15' rx='3.5' fill='%2317211E'/%3E%3Crect x='10' y='5' width='19' height='15' rx='3.5' fill='%232B46D6' stroke='%23E4E8E3' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top wrap">
+  <a class="mark" href="#top" aria-label="MacAdapt, top of page">
+    <span class="mark-glyph" aria-hidden="true"><i></i><i></i></span>MacAdapt
+  </a>
+  <nav aria-label="Sections">
+    <a href="#keys">Keyboards</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#get">Get it</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero wrap">
+  <h1>Switch windows on a Mac the way your hands already know.</h1>
+  <p class="lede">
+    MacAdapt is a small menu bar app. <span class="combo"><kbd>⌥</kbd> <kbd>Tab</kbd></span> moves through every open window,
+    like Alt+Tab on Windows. <kbd>⌘</kbd> and the key above Tab moves through the windows
+    of the app you are in, whatever keyboard you type on.
+  </p>
+</section>
+
+<section class="demo wrap" aria-labelledby="demo-title">
+  <h2 id="demo-title" class="visually-hidden">Try the switcher</h2>
+  <div class="stage" data-stage role="group" aria-label="A pretend Mac desktop with six windows. The switcher on this page works like the real one.">
+    <div class="desk" aria-hidden="true"></div>
+    <div class="hud" hidden>
+      <div class="hud-grid"><div class="hud-sel"></div></div>
+      <div class="hud-foot">
+        <span class="hud-app"></span><span class="hud-title"></span>
+        <span class="hud-hints"><b>⇧</b> back <b>esc</b> cancel</span>
+      </div>
+    </div>
+    <noscript><p class="stage-note">The demo needs JavaScript. Everything below reads fine without it.</p></noscript>
+  </div>
+  <div class="demo-bar">
+    <p class="demo-hint" data-hint>Use the keys on the right to step through the windows.</p>
+    <div class="demo-keys">
+      <button type="button" class="keybtn" data-step="back" aria-label="Step back one window"><kbd>⇧</kbd><kbd>⌥</kbd><kbd>Tab</kbd></button>
+      <button type="button" class="keybtn" data-step="next" aria-label="Step to the next window"><kbd>⌥</kbd><kbd>Tab</kbd></button>
+    </div>
+  </div>
+  <p class="demo-status" data-status aria-live="polite"></p>
+</section>
+
+<section class="wrap split" aria-labelledby="adds-title">
+  <h2 id="adds-title">What it does that macOS doesn't</h2>
+  <dl class="adds">
+    <div>
+      <dt>Every window, not every app</dt>
+      <dd>⌘ Tab on a Mac switches apps. If your browser has three windows, you still have to find the right one. ⌥ Tab in MacAdapt lists each window on its own.</dd>
+    </div>
+    <div>
+      <dt>Minimized windows count</dt>
+      <dd>macOS skips windows that sit in the Dock. MacAdapt lists them, marked as minimized, and brings back the one you pick.</dd>
+    </div>
+    <div>
+      <dt>Only the window you pick comes forward</dt>
+      <dd>The other windows of that app stay where they were, instead of all jumping in front of what you were doing.</dd>
+    </div>
+    <div>
+      <dt>A quick tap takes you back</dt>
+      <dd>Tap the shortcut once and let go, and you are in the window you used before. No list, no waiting. Tap again to return.</dd>
+    </div>
+    <div>
+      <dt>Arrows and mouse work too</dt>
+      <dd>While you hold the key, the arrow keys move in any direction, a click picks a window directly, and Esc leaves everything as it was.</dd>
+    </div>
+    <div>
+      <dt>It says so when there is nothing to switch to</dt>
+      <dd>If the app has only one window, a short note tells you, instead of the shortcut silently doing nothing.</dd>
+    </div>
+  </dl>
+</section>
+
+<section id="keys" class="wrap split" aria-labelledby="keys-title">
+  <h2 id="keys-title">The same key, whatever is printed on it</h2>
+  <div>
+    <p>
+      The Mac's own shortcut for an app's windows is tied to a character, the backtick.
+      On a US keyboard that is the key above Tab. On ISO and AZERTY keyboards the character
+      lives somewhere else, often somewhere awkward.
+    </p>
+    <p>
+      MacAdapt goes by where the key is. <kbd>⌘</kbd> plus the key above Tab works the same on all three
+      keyboards here. If yours has the extra key next to the left Shift and you prefer that one,
+      or your keyboard reports its shape wrongly, you can switch keys in the menu.
+    </p>
+  </div>
+  <div class="boards">
+    <figure class="board" data-board="ansi">
+      <div class="rows" aria-hidden="true">
+        <div><b class="hit">`</b><b>1</b><b>2</b><b>3</b><b>4</b></div>
+        <div><b class="w15">tab</b><b>Q</b><b>W</b><b>E</b><b>R</b></div>
+        <div><b class="w175">caps</b><b>A</b><b>S</b><b>D</b><b>F</b></div>
+        <div><b class="w225">shift</b><b>Z</b><b>X</b><b>C</b></div>
+      </div>
+      <figcaption>US keyboard: the key says <kbd>`</kbd></figcaption>
+    </figure>
+    <figure class="board" data-board="iso">
+      <div class="rows" aria-hidden="true">
+        <div><b class="hit">§</b><b>1</b><b>2</b><b>3</b><b>4</b></div>
+        <div><b class="w15">tab</b><b>Q</b><b>W</b><b>E</b><b>R</b></div>
+        <div><b class="w175">caps</b><b>A</b><b>S</b><b>D</b><b>F</b></div>
+        <div><b class="w125">shift</b><b class="alt">`</b><b>Z</b><b>X</b><b>C</b></div>
+      </div>
+      <figcaption>International English: it says <kbd>§</kbd></figcaption>
+    </figure>
+    <figure class="board" data-board="azerty">
+      <div class="rows" aria-hidden="true">
+        <div><b class="hit">@</b><b>&amp;</b><b>é</b><b>"</b><b>'</b></div>
+        <div><b class="w15">tab</b><b>A</b><b>Z</b><b>E</b><b>R</b></div>
+        <div><b class="w175">caps</b><b>Q</b><b>S</b><b>D</b><b>F</b></div>
+        <div><b class="w125">shift</b><b class="alt">&lt;</b><b>W</b><b>X</b><b>C</b></div>
+      </div>
+      <figcaption>Belgian AZERTY: it says <kbd>@</kbd></figcaption>
+    </figure>
+    <p class="boards-key"><span class="swatch hit"></span>the key MacAdapt uses <span class="swatch alt"></span>the other one you can choose</p>
+  </div>
+</section>
+
+<section id="privacy" class="wrap split" aria-labelledby="privacy-title">
+  <h2 id="privacy-title">Two permissions, and what each one is for</h2>
+  <div>
+    <table class="perms">
+      <thead>
+        <tr><th scope="col">Permission</th><th scope="col">What MacAdapt does with it</th><th scope="col">Needed?</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Accessibility</th>
+          <td>Notices its two shortcuts, sees which windows are open and what they are called, and brings the one you pick to the front.</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <th scope="row">Screen Recording</th>
+          <td>Takes a small picture of each window when the switcher opens, so you can pick by sight.</td>
+          <td>No. Without it you get a list of titles.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      To notice its shortcuts, MacAdapt sees key presses as they happen. It checks whether a press
+      is one of its two shortcuts and passes everything else on untouched. Nothing you type is recorded.
+    </p>
+    <p>
+      Window pictures are held in memory while the switcher needs them. They are never saved to disk
+      and never sent anywhere. The current version makes no network connections at all.
+    </p>
+  </div>
+</section>
+
+<section class="wrap split" aria-labelledby="help-title">
+  <h2 id="help-title">When the shortcut does nothing</h2>
+  <dl class="adds">
+    <div>
+      <dt>The menu bar icon shows a warning triangle</dt>
+      <dd>MacAdapt has no Accessibility access yet. Choose <b>How It Works…</b> from its menu and follow the steps. The window updates by itself once access is on.</dd>
+    </div>
+    <div>
+      <dt>⌘ and the key above Tab reacts to the wrong key</dt>
+      <dd>Some keyboards tell the Mac they have a different shape than they do. Pick the other key in MacAdapt's menu.</dd>
+    </div>
+    <div>
+      <dt>A window is missing from the list</dt>
+      <dd>Windows on another Space and windows in full screen are not listed yet. Tabs merged into one window count as one window.</dd>
+    </div>
+    <div>
+      <dt>You see a list instead of pictures</dt>
+      <dd>Pictures need Screen Recording access. Turn on <b>Show Window Previews</b> in the menu, then quit and reopen MacAdapt, which macOS asks for.</dd>
+    </div>
+  </dl>
+</section>
+
+<section id="get" class="wrap split" aria-labelledby="get-title">
+  <h2 id="get-title">Not for sale yet</h2>
+  <div>
+    <p>
+      MacAdapt is a working prototype, version 0.1.0. It runs on macOS 13 or later and has so far
+      been tested on one Mac with Apple silicon. There is no installer and no download yet.
+    </p>
+    <p>
+      When it is ready, the download will be on this page. It will be sold directly rather than
+      through the Mac App Store, which does not accept apps that control the windows of other apps.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap foot">
+  <p>© 2026 42forge</p>
+  <p>Mac and macOS are trademarks of Apple Inc. Windows is a trademark of Microsoft Corporation. MacAdapt is not affiliated with either company.</p>
+</footer>
+
+<script src="demo.js" defer></script>
+</body>
+</html>
